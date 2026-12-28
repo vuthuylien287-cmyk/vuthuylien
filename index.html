@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học Từ Vựng Tiếng Hàn Sơ Cấp 2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            kr: ['"Noto Sans KR"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+    .font-kr {
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+    .card-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-face-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slate-900">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-kr font-extrabold text-xl shadow-sm shrink-0">
+          한
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+            Từ Vựng Tiếng Hàn Sơ Cấp 2
+          </h1>
+          <p class="text-xs text-slate-500">
+            Flashcard 3D · Trắc nghiệm · Gõ · Ghép từ · Luyện câu · Luyện nói
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="progress-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-800 border border-slate-200">
+          0 / 717 đã nắm
+        </span>
+        <button type="button" onclick="openResetModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 transition">
+          Đặt lại
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 pb-2.5 flex items-center gap-1.5 overflow-x-auto text-xs sm:text-sm">
+      <button data-mode="flashcard" onclick="setMode('flashcard')" class="mode-tab px-3.5 py-2 rounded-xl font-semibold whitespace-nowrap transition">🃏 Flashcard 3D</button>
+      <button data-mode="quiz" onclick="setMode('quiz')" class="mode-tab px-3.5 py-2 rounded-xl font-semibold whitespace-nowrap transition">📝 Trắc nghiệm</button>
+      <button data-mode="typing" onclick="setMode('typing')" class="mode-tab px-3.5 py-2 rounded-xl font-semibold whitespace-nowrap transition">⌨️ Gõ từ/câu</button>
+      <button data-mode="puzzle" onclick="setMode('puzzle')" class="mode-tab px-3.5 py-2 rounded-xl font-semibold whitespace-nowrap transition">🧩 Ghép từ</button>
+      <button data-mode="sentence" onclick="setMode('sentence')" class="mode-tab px-3.5 py-2 rounded-xl font-semibold whitespace-nowrap transition">✍️ Luyện câu</button>
+      <button data-mode="speaking" onclick="setMode('speaking')" class="mode-tab px-3.5 py-2 rounded-xl font-semibold whitespace-nowrap transition">🎙️ Luyện nói</button>
+      <button data-mode="progress" onclick="setMode('progress')" class="mode-tab px-3.5 py-2 rounded-xl font-semibold whitespace-nowrap transition">📊 Tiến độ</button>
+      <button data-mode="list" onclick="setMode('list')" class="mode-tab px-3.5 py-2 rounded-xl font-semibold whitespace-nowrap transition">📋 Danh sách</button>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5 bg-white">
+    <!-- Filter Bar -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 sm:p-4 space-y-2.5">
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <div class="sm:col-span-9 relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          <input id="search-input" type="text" oninput="applyFilters()" placeholder="Tìm Hangul, nghĩa Việt, bài học..."
+            class="w-full pl-10 pr-8 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-slate-900 text-sm" />
+          <button id="clear-search-btn" type="button" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs px-1">✕</button>
+        </div>
+        <div class="sm:col-span-3">
+          <button type="button" onclick="resetFilters()" class="w-full px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-sm font-semibold transition">Xóa lọc (Tất cả)</button>
+        </div>
+      </div>
+
+      <!-- Multi-lesson selector chips -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span>Chọn 1 hoặc nhiều bài học:</span>
+          <span id="selected-lessons-label" class="font-semibold text-slate-800">Tất cả bài (1 – 15)</span>
+        </div>
+        <div id="lesson-chips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-1 border-t border-slate-100">
+        <div>Đang lọc: <span id="filter-count" class="font-bold text-slate-800">717</span> từ</div>
+        <label class="inline-flex items-center gap-2 cursor-pointer">
+          <input id="auto-advance-toggle" type="checkbox" checked class="rounded text-slate-900 focus:ring-slate-900" />
+          <span>Tự chuyển câu khi đúng</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 1. FLASHCARD 3D -->
+    <section id="view-flashcard" class="mode-view space-y-4">
+      <div class="max-w-2xl mx-auto space-y-4">
+        <div class="flex items-center justify-between text-xs sm:text-sm px-1">
+          <div class="flex items-center gap-2">
+            <span id="fc-lesson" class="px-2.5 py-1 rounded-full bg-white text-slate-900 border border-slate-200 font-bold">Bài 1</span>
+            <span id="fc-status-pill" class="hidden px-2.5 py-1 rounded-full text-xs font-semibold"></span>
+          </div>
+          <span id="fc-counter" class="font-semibold text-slate-700">1 / 36</span>
+        </div>
+
+        <div class="perspective-1200 cursor-pointer select-none" onclick="flipCard()">
+          <div id="card-3d" class="card-3d relative min-h-[340px] sm:min-h-[370px] w-full">
+            <!-- Front -->
+            <div class="card-face absolute inset-0 bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-slate-400">Mặt trước · Nhấn để lật (Space)</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="event.stopPropagation(); speakKorean(currentFc()?.word, 0.72)" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold border border-slate-200 transition">🐢 Chậm</button>
+                  <button type="button" onclick="event.stopPropagation(); speakKorean(currentFc()?.word, 0.92)" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 text-xs font-semibold transition">🔊 Nghe</button>
+                </div>
+              </div>
+              <div class="my-auto text-center space-y-2">
+                <div id="fc-word" class="font-kr text-4xl sm:text-6xl font-extrabold text-slate-900">남편</div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 border-t border-slate-100 pt-3">
+                <div class="flex items-center gap-3" onclick="event.stopPropagation()">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input id="auto-pronounce-toggle" type="checkbox" onchange="toggleAutoPronounce()" class="rounded text-slate-900" />
+                    <span>Tự đọc khi đổi thẻ</span>
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input id="auto-pronounce-back-toggle" type="checkbox" checked onchange="toggleAutoPronounceBack()" class="rounded text-slate-900" />
+                    <span>Đọc khi lật sau</span>
+                  </label>
+                </div>
+                <span>← / → chuyển thẻ</span>
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div class="card-face card-face-back absolute inset-0 bg-white text-slate-900 rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Nghĩa tiếng Việt</span>
+                  <h2 id="fc-meaning" class="text-2xl sm:text-3xl font-extrabold mt-1 text-slate-900">Chồng</h2>
+                </div>
+                <button type="button" onclick="event.stopPropagation(); speakKorean(currentFc()?.word, 0.92)" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-semibold shrink-0">
+                  🔊 <span id="fc-back-word" class="font-kr">남편</span>
+                </button>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Ví dụ</span>
+                  <button type="button" onclick="event.stopPropagation(); speakKorean(currentFc()?.exampleKo, 0.92)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-xs font-semibold">🔊 Nghe câu</button>
+                </div>
+                <p id="fc-example-ko" class="font-kr text-base sm:text-lg font-semibold text-slate-900"></p>
+                <p id="fc-example-vi" class="text-xs sm:text-sm text-slate-600"></p>
+              </div>
+
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span id="fc-meta-footer">Bài 1</span>
+                <span>Nhấn để lật lại</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" onclick="prevCard()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-semibold">← Trước</button>
+          <button type="button" onclick="markCard('review')" class="px-4 py-2.5 rounded-xl bg-white border border-amber-300 hover:bg-amber-50 text-amber-800 text-xs sm:text-sm font-semibold">🔁 Cần ôn</button>
+          <button type="button" onclick="markCard('mastered')" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold">✅ Đã nắm</button>
+          <button type="button" onclick="nextCard()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-semibold">Sau →</button>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button type="button" onclick="shuffleFiltered()" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs sm:text-sm font-semibold">🔀 Trộn thẻ</button>
+          <button type="button" onclick="flipCard()" class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-semibold">🔄 Lật thẻ</button>
+          <button type="button" id="auto-play-btn" onclick="toggleAutoPlayDeck()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold">▶️ Đọc liên tục</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUIZ -->
+    <section id="view-quiz" class="mode-view hidden space-y-4">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="quiz-dir" onchange="startQuiz()" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold">
+              <option value="ko2vi">Hàn → Nghĩa Việt</option>
+              <option value="vi2ko">Việt → Từ Hàn</option>
+            </select>
+            <select id="quiz-count" onchange="startQuiz()" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold">
+              <option value="5">5 câu</option>
+              <option value="10">10 câu</option>
+              <option value="15">15 câu</option>
+              <option value="50">50 câu</option>
+              <option value="all" selected>Tất cả</option>
+            </select>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white text-slate-800 border border-slate-200 text-xs font-semibold cursor-pointer">
+              <input id="quiz-autoread" type="checkbox" onchange="toggleQuizAutoRead()" class="rounded text-slate-900" />
+              <span>🔊 Tự đọc</span>
+            </label>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold">
+            <span id="quiz-progress-text" class="text-slate-600">Đã xong 0/0</span>
+          </div>
+        </div>
+
+        <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-slate-900 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div id="quiz-active" class="space-y-4">
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <span id="quiz-question-num">Câu 1</span>
+          </div>
+
+          <div class="text-center py-4 space-y-2">
+            <div id="quiz-prompt" class="font-kr text-3xl sm:text-4xl font-extrabold text-slate-900">남편</div>
+            <div class="flex items-center justify-center gap-2 pt-1">
+              <button type="button" onclick="speakCurrentQuizPrompt()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-semibold">🔊 Nghe câu hỏi</button>
+              <button type="button" id="quiz-mic-btn" onclick="toggleQuizSpeaking()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-semibold">🎙️ Nói đáp án</button>
+            </div>
+            <p id="quiz-speech-status" class="text-xs text-slate-500 min-h-[1rem]"></p>
+          </div>
+
+          <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+          <div id="quiz-feedback" class="hidden rounded-2xl p-3.5 text-sm font-medium"></div>
+
+          <div class="flex justify-end">
+            <button type="button" id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold">Câu tiếp theo →</button>
+          </div>
+        </div>
+
+        <div id="quiz-summary" class="hidden text-center py-6 space-y-4">
+          <div class="text-4xl">🎉</div>
+          <h3 class="text-xl font-extrabold text-slate-900">Hoàn thành lượt trắc nghiệm!</h3>
+          <p id="quiz-summary-text" class="text-sm text-slate-600"></p>
+          <button type="button" onclick="startQuiz()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold">Làm lại</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TYPING -->
+    <section id="view-typing" class="mode-view hidden space-y-4">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span id="typing-lesson" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-800 font-bold">Bài 1</span>
+          <span id="typing-counter">1 / 36</span>
+        </div>
+        <div class="text-center space-y-1.5">
+          <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Gõ từ tiếng Hàn tương ứng</p>
+          <h3 id="typing-meaning" class="text-2xl sm:text-3xl font-extrabold text-slate-900">Chồng</h3>
+          <p id="typing-hint" class="text-xs text-slate-500"></p>
+        </div>
+        <input id="typing-input" type="text" oninput="onTypingInput()" onkeydown="if(event.key==='Enter') checkTyping()" placeholder="Nhập tiếng Hàn (Hangul)..."
+          class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-slate-900 font-kr text-xl text-center" />
+        <div id="typing-feedback" class="hidden rounded-2xl p-3 text-sm font-medium"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex gap-2">
+            <button type="button" onclick="prevTyping()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold">← Trước</button>
+            <button type="button" onclick="nextTyping()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold">Sau →</button>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="revealTyping()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs font-semibold">Gợi ý đáp án</button>
+            <button type="button" onclick="checkTyping()" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Kiểm tra</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WORD PUZZLE -->
+    <section id="view-puzzle" class="mode-view hidden space-y-4">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span id="puzzle-score" class="font-bold text-slate-900">Đúng: 0 · Sai: 0</span>
+          <span id="puzzle-counter">1 / 36</span>
+        </div>
+        <div class="text-center space-y-1">
+          <p class="text-xs text-slate-400 font-semibold">Ghép các âm tiết thành từ tiếng Hàn</p>
+          <h3 id="puzzle-meaning" class="text-2xl font-extrabold text-slate-900">Chồng</h3>
+        </div>
+        <div id="puzzle-slots" class="min-h-[68px] rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 p-3 flex flex-wrap items-center justify-center gap-2"></div>
+        <div id="puzzle-pool" class="flex flex-wrap items-center justify-center gap-2"></div>
+        <div id="puzzle-feedback" class="hidden rounded-2xl p-3 text-sm font-medium"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex gap-2">
+            <button type="button" onclick="renderPuzzle()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold">Làm lại</button>
+            <button type="button" onclick="speakKorean(currentPuzzleItem()?.word, 0.9)" class="px-3.5 py-2 rounded-xl bg-white text-slate-800 border border-slate-200 hover:bg-slate-50 text-xs font-semibold">🔊 Nghe</button>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="checkPuzzle()" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">Kiểm tra</button>
+            <button type="button" onclick="nextPuzzle()" class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs font-semibold">Từ tiếp →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SENTENCE PRACTICE -->
+    <section id="view-sentence" class="mode-view hidden space-y-4">
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span id="sent-lesson" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-800 text-xs font-bold">Bài 1</span>
+            <span id="sent-word" class="font-kr text-2xl font-extrabold ml-2">남편</span>
+            <span id="sent-meaning" class="text-sm text-slate-500 ml-2">Chồng</span>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="prevSentence()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold">← Trước</button>
+            <button type="button" onclick="nextSentence()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold">Sau →</button>
+          </div>
+        </div>
+
+        <div id="sent-examples" class="space-y-2"></div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2.5">
+          <div class="text-xs font-bold text-slate-700">+ Thêm ví dụ mới cho từ này</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="new-ex-ko" type="text" placeholder="Câu ví dụ tiếng Hàn..." class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-kr text-sm" />
+            <input id="new-ex-vi" type="text" placeholder="Nghĩa tiếng Việt..." class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+          </div>
+          <button type="button" onclick="addCustomExample()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">Lưu ví dụ</button>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-800">Viết gợi ý & Nháp câu</span>
+            <div class="flex gap-2">
+              <button type="button" onclick="insertDraftTemplate()" class="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs font-semibold">Chèn khung gợi ý</button>
+              <button type="button" onclick="checkSentenceDraft()" class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold">Kiểm tra</button>
+            </div>
+          </div>
+          <p id="sent-template-hint" class="font-kr text-sm text-slate-700"></p>
+          <textarea id="sent-draft" rows="3" oninput="saveSentenceDraft()" placeholder="Viết câu tiếng Hàn của bạn..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white font-kr text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"></textarea>
+          <p id="sent-draft-feedback" class="text-xs font-medium text-slate-700"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SPEAKING -->
+    <section id="view-speaking" class="mode-view hidden space-y-4">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5" id="speaking-mode-tabs"></div>
+          <span id="speaking-counter" class="text-xs font-semibold text-slate-500">1 / 36</span>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 text-center space-y-2">
+          <p id="speaking-prompt-vi" class="text-xs font-semibold text-slate-500"></p>
+          <div id="speaking-target" class="font-kr text-2xl sm:text-3xl font-extrabold text-slate-900">남편</div>
+          <p id="speaking-meaning" class="text-sm text-slate-600">Chồng</p>
+
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+            <button type="button" onclick="speakKorean(currentSpeakingText(), 0.95)" class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold">🔊 Nghe mẫu</button>
+            <button type="button" onclick="speakKorean(currentSpeakingText(), 0.72)" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 text-xs font-semibold">🐢 Đọc chậm</button>
+            <button type="button" id="speaking-mic-btn" onclick="toggleSpeakingRec()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">🎙️ Bắt đầu nói</button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span id="speaking-transcript" class="text-slate-600">Chưa có bản ghi giọng nói.</span>
+            <span id="speaking-grade" class="font-extrabold text-slate-900">0 / 100</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+            <div id="speaking-score-bar" class="h-full bg-slate-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p id="speaking-comment" class="text-xs text-slate-500"></p>
+        </div>
+
+        <div class="flex justify-between">
+          <button type="button" onclick="prevSpeaking()" class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold">← Từ trước</button>
+          <button type="button" onclick="nextSpeaking()" class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold">Từ sau →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PROGRESS -->
+    <section id="view-progress" class="mode-view hidden space-y-4">
+      <div id="progress-stats" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      <div id="progress-lessons" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- 8. LIST -->
+    <section id="view-list" class="mode-view hidden bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+            <tr>
+              <th class="px-4 py-3">Bài</th>
+              <th class="px-4 py-3">Từ Hàn</th>
+              <th class="px-4 py-3">Nghĩa Việt</th>
+              <th class="px-4 py-3">Trạng thái</th>
+              <th class="px-4 py-3 text-right">Nghe</th>
+            </tr>
+          </thead>
+          <tbody id="vocab-table-body" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg"></div>
+
+  <!-- Reset Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <h3 class="text-lg font-bold">Đặt lại toàn bộ tiến độ?</h3>
+      <p class="text-sm text-slate-600">Trạng thái Đã nắm / Cần ôn sẽ bị xóa.</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-sm font-semibold">Hủy</button>
+        <button type="button" onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RAW_DOCX_VOCAB = [
+      [1,1,"남편","chồng",19],[2,1,"아내","vợ",19],[3,1,"선배","tiền bối",19],[4,1,"후배","hậu bối",19],[5,1,"주인","chủ",19],
+      [6,1,"손님","khách",19],[7,1,"상사","cấp trên",19],[8,1,"부하","cấp dưới",19],[9,1,"초대하다","mời",19],[10,1,"초대를 받다","nhận lời mời",19],
+      [11,1,"방문하다","thăm hỏi",19],[12,1,"소개하다","giới thiệu",19],[13,1,"소개를 받다","được giới thiệu",19],[14,1,"인사하다","chào hỏi",19],[15,1,"잘 먹겠습니다","tôi sẽ ăn ngon miệng",19],
+      [16,1,"실례하겠습니다","xin lỗi.....",19],[17,1,"잘 먹었습니다","tôi đã ăn rất ngon",19],[18,1,"실례했습니다.","xin lỗi tôi đã làm phiền",19],[19,1,"가져오다","mang đến",36],[20,1,"걱정하다","lo lắng",36],
+      [21,1,"넣다","cho vào, bỏ vào",36],[22,1,"닫다","đóng",36],[23,1,"들다","bê, khiêng",36],[24,1,"들어가다","đi ra",36],[25,1,"만지다","chạm",36],
+      [26,1,"명함","danh thiếp",36],[27,1,"벗다","cởi bỏ",36],[28,1,"상담","tư vấn, bàn bạc",36],[29,1,"상담소","văn phong tư vấn",36],[30,1,"설탕","đường",36],
+      [31,1,"소리를 내다","phát ra tiếng",36],[32,1,"심심하다","buồn chán",36],[33,1,"씻다","rửa",36],[34,1,"악수하다","bắt tay",36],[35,1,"연락","liên lạc",36],
+      [36,1,"예절","lễ nghi, phép tắc",36],[37,1,"올림","kính thư",36],[38,1,"정장","trang phục trang trọng",36],[39,1,"조심하다","cẩn thận",36],[40,1,"직원","nhân viên",36],
+      [41,1,"켜다","bật",36],[42,1,"크림","kem",36],[43,2,"약속 하다","Hứa hẹn",38],[44,2,"약속이 지키다","giữ lời hứa",38],[45,2,"약속을 안 지키다/ 못 지키다","thất hứa",38],
+      [46,2,"약속을 취소하다","Hủy cuộc hẹn",38],[47,2,"약속을 바꾸다","thay đổi cuộc hẹn",38],[48,2,"기다리디","chờ đợi",38],[49,2,"헤어지다","chia tay",38],[50,2,"연락하다","liên lạc",38],
+      [51,2,"박물관","bảo tàng",38],[52,2,"미술관","bảo tàng mỹ thuật",38],[53,2,"만남의 광장","quảng trường gặp gỡ",38],[54,2,"안내 데스크","bàn hướng dẫn",38],[55,2,"쇼핑물","khu mua sắm",38],
+      [56,2,"감기","cảm",56],[57,2,"갑자기","đột nhiên",56],[58,2,"고치다","sửa, chữa",56],[59,2,"학과 사무실","văn phòng khoa",56],[60,2,"광장","quảng trường",56],
+      [61,2,"길","con đường",56],[62,2,"마중을 나가다/나오다","đi đón",56],[63,2,"논문","luận văn, báo cáo",56],[64,2,"늦다","chậm, muộn",56],[65,2,"늦잠","ngủ nướng",56],
+      [66,2,"담배","thuốc lá",56],[67,2,"(손을) 대다","chạm (tay)",56],[68,2,"등산화","giày leo núi",56],[69,2,"무제가 있다","có vấn đề",56],[70,2,"바뀌다","thay đổi",56],
+      [71,2,"변경","thay đổi",56],[72,2,"뷔페","ăn tự chọn",56],[73,2,"빠지다","sót",56],[74,2,"알다","biết",56],[75,2,"외출하다","đi ra ngoài",56],
+      [76,2,"유의사항","điều cần lưu ý",56],[77,2,"잊다","quên",56],[78,2,"절대","tuyệt đối",56],[79,2,"점호시간","giờ kiểm tra ( điểm danh)",56],[80,2,"정각","giờ chính xác",56],
+      [81,2,"담배를 피우다","hút thuốc lá",56],[82,2,"확인","xác nhận, chứng thực",56],[83,2,"회비","hội phí",56],[84,2,"회의실","phòng họp",56],[85,3,"벌","bộ",58],
+      [86,3,"켤레","đôi",58],[87,3,"쌍","cặp",58],[88,3,"장","tờ",58],[89,3,"송이","bông, đóa, chùm, lải",58],[90,3,"바구니","rổ",58],
+      [91,3,"상자","hộp",58],[92,3,"봉지","túi ny-lông",58],[93,3,"찾다","tìm",58],[94,3,"마음에 들다","vừa ý",58],[95,3,"맞다","vừa ý",58],
+      [96,3,"어올리다","phù hợp",58],[97,3,"주문하다","đặt",58],[98,3,"계산하다","thanh toán",58],[99,3,"교환하다","trao đổi",58],[100,3,"환불하다","hoàn tiền",58],
+      [101,3,"짧다","ngắn",59],[102,3,"길다","dài",59],[103,3,"적다","ít",59],[104,3,"많다","nhiều",59],[105,3,"두껍다","dày",59],
+      [106,3,"얇다","mỏng",59],[107,3,"무겁다","nặng",59],[108,3,"가볍다","nhẹ",59],[109,3,"화려하다","sặc sỡ",59],[110,3,"단순하다","đơn giản",59],
+      [111,3,"편하다","thoải mái",59],[112,3,"불편하다","không thoải mái",59],[113,3,"귤","quả quýt",76],[114,3,"기능","kĩ năng",76],[115,3,"기분","tâm trạng",76],
+      [116,3,"노트북","máy tình xách tay",76],[117,3,"누구나","mọi người",76],[118,3,"다양하다","đa dạng",76],[119,3,"단어","từ",76],[120,3,"디자인","thiết kế",76],
+      [121,3,"만","chỉ",76],[122,3,"빠르다","nhanh",76],[123,3,"샤프","bút chì kim",76],[124,3,"설악산","núi seorak",76],[125,3,"쇼핑물","khu mua sắm",76],
+      [126,3,"쉽게","một cách dễ dàng",76],[127,3,"슈퍼","siêu thị",76],[128,3,"신다","đi, mang",76],[129,3,"싱겁다","nhạt nhẽo",76],[130,3,"싸다","gói",76],
+      [131,3,"유행하다","thịnh hành, mốt",76],[132,3,"제품","sản phẩm",76],[133,3,"카드","thẻ",76],[134,3,"튼튼하다","chắc chắn",76],[135,3,"팔다","bán",76],
+      [136,3,"필요하다","cần thiết",76],[137,3,"한라산","núi halla",76],[138,3,"할인점","cửa hàng giảm giá",76],[139,3,"핸드백","túi xách tay",76],[140,4,"이마","trán",78],
+      [141,4,"눈썹","lông mày",78],[142,4,"눈","mắt",78],[143,4,"입","miệng",78],[144,4,"입술","môi",78],[145,4,"코","mũi",78],
+      [146,4,"손가락","ngón tay",78],[147,4,"가슴","ngực",78],[148,4,"배","bụng",78],[149,4,"손","tay",78],[150,4,"허리","lưng",78],
+      [151,4,"무릎","đầu gối",78],[152,4,"발","bàn chân",78],[153,4,"종아리","bắp chân",78],[154,4,"발가락","ngón chân",78],[155,4,"머리","đầu",78],
+      [156,4,"귀","tai",78],[157,4,"목","cổ",78],[158,4,"등","lưng vai",78],[159,4,"엉덩이","mông",78],[160,4,"발목","mắt cá, cổ chân",78],
+      [161,4,"턱","cằm",78],[162,4,"어깨","vai",78],[163,4,"팔","cánh tay",78],[164,4,"다리","đùi",78],[165,4,"감기 (독감)에 걸리다","cảm cúm",78],
+      [166,4,"기침하다","ho",78],[167,4,"열이나다","sốt",78],[168,4,"콧물이 나오다","chảy nước mũi",78],[169,4,"배탈이 나다","bệnh tiêu hóa",78],[170,4,"소화가 안 되다","tiêu hóa khó",78],
+      [171,4,"다치다","bị thương",78],[172,4,"상처가 나다","bị thương",78],[173,4,"피가 나다","chảy máu",78],[174,4,"심하다","nặng",78],[175,4,"두통","đau đầu",78],
+      [176,4,"치통","đau răng",78],[177,4,"복통","đau dạ dày",78],[178,4,"진통제","thuốc giảm đau",79],[179,4,"소화제","thuốc tiêu hóa",79],[180,4,"해열제","thuốc giảm sốt",79],
+      [181,4,"알약","thuốc viên",79],[182,4,"가루약","thuốc bột",79],[183,4,"물약","thuốc nước",79],[184,4,"내과","khoa nội",79],[185,4,"외과","khoa ngoại",79],
+      [186,4,"소아과","khoa nhi",79],[187,4,"이비인후과","khoa tai mũi họng",79],[188,4,"안과","khoa mắt",79],[189,4,"치과","khoa răng",79],[190,4,"예방주사","tiêm phòng",79],
+      [191,4,"주사를 맞다","tiêm",79],[192,4,"처방하다","kê đơn thốc",79],[193,4,"어떻게 오셨어요?/ 습니까?","tôi có thể giúp gì được cho bạn?",79],[194,4,"어디가 아프세요?/십니까?","bạn đau ở đâu?",79],[195,4,"어떻게 아프세요?/ 십니까?","Bạn đau thế nào?",79],
+      [196,4,"증상이 어떠세요?/ 습니까?","Triệu chứng của anh thế nào?",79],[197,4,"가렵다","ngứa",96],[198,4,"감기약","thuốc cảm",96],[199,4,"검사하다","kiểm tra",96],[200,4,"끓이다","đun, nấu",96],
+      [201,4,"냄비","cái nồi",96],[202,4,"(눈을) 뜨다","mở mắt",96],[203,4,"두통약","thuốc đau đầu",96],[204,4,"둘째","thứ hai",96],[205,4,"따갑다","nhức, buốt",96],
+      [206,4,"민간요법","liệu pháp dân gian",96],[207,4,"보관하다","bảo quản",96],[208,4,"복용","uống thuốc",96],[209,4,"부러지다","bị gãy (tay, chân)",96],[210,4,"붓다","sưng",96],
+      [211,4,"비타민 C","vitamin C",96],[212,4,"설사하다","bị tiêu chảy",96],[213,4,"식후","sau khi ăn",96],[214,4,"약을 바르다","bôi thuốc",96],[215,4,"유지라다","duy trì",96],
+      [216,4,"재채기하다","hắt xì, nhảy mũi",96],[217,4,"주사","tiêm",96],[218,4,"주사 맞다","được tiêm",96],[219,4,"처방전","đơn thuốc",96],[220,4,"첫째","đầu tiên",96],
+      [221,4,"치료 받다","được chữa trị",96],[222,4,"카페인","cafein",96],[223,4,"코를 풀다","hỉ mũi",96],[224,4,"파다","đào, khoan",96],[225,4,"효과","hiệu quả",96],
+      [226,5,"그리고","và",98],[227,5,"그러나","tuy nhiên",98],[228,5,"하지만","nhưng",98],[229,5,"그렇지만","thế nhưng",98],[230,5,"그런데","tuy vậy, nhưng",98],
+      [231,5,"그래서","nên, vì thế",98],[232,5,"그러면/ 그럼","vậy thì, thế thì",98],[233,5,"편지","thư",98],[234,5,"엽서","bưu thiếp",98],[235,5,"카드","thiệp",98],
+      [236,5,"소포","bưu kiện",98],[237,5,"봉투","phong bì",98],[238,5,"우표","tem",98],[239,5,"주소","địa chỉ",98],[240,5,"우편번호","mã bưu điện",98],
+      [241,5,"귀하","kính gửi",98],[242,5,"올림/드림","kính thư",98],[243,5,"빠른우편","chuyển phát nhanh",98],[244,5,"등기","gửi bảo đảm",98],[245,5,"하공편","gửi bằng đường hàng không",98],
+      [246,5,"편지를 + 보내다 (부치다)","gửi thư",98],[247,5,"소포를","gửi bưu kiện",98],[248,5,"엽사를","gửi bưu thiếp",98],[249,5,"카드를","gửi thiệp",98],[250,5,"우표를 붙이다","dán tem",98],
+      [251,5,"고장 나다","hỏng hóc, hư hại",116],[252,5,"깨지다","vỡ, bể",116],[253,5,"눈싸움","nghịch tuyết, chọi tuyết",116],[254,5,"눈썰매장","sân trượt tuyết",116],[255,5,"김치를 담그다","muối kim chi",116],
+      [256,5,"말하기 대회","cuộc thi nói",116],[257,5,"무게를 재다","cân",116],[258,5,"수목원","vườn cây",116],[259,5,"한국어 능력 시험","kỳ thi năng lực tiếng hàn",116],[260,5,"한턱내다","đãi, khao",116],
+      [261,6,"시내버스","xe buýt nội thành",118],[262,6,"시외버스","xe buýt ngoại thành",118],[263,6,"마을버스","xe buýt tuyến ngắn",118],[264,6,"일반 택시","tắc xi thường",118],[265,6,"모범택시","tắc xi cao cấp",118],
+      [266,6,"셔틀버스","xe buýt chạy tuyến nội bộ",118],[267,6,"콜택시","tắc xi gọi qua tổng đài",118],[268,6,"리무진택시","tắc xi cỡ lớn",118],[269,6,"(!) 번 출구","cửa ra số 1",118],[270,6,"(!) 호선","đường tàu số 1",118],
+      [271,6,"환승역","ga trung chuyển",118],[272,6,"갈아타는 곳","nơi đổi tuyến",118],[273,6,"방면","hướng",118],[274,6,"행","đi",118],[275,6,"교통 카드","thẻ giao thông",118],
+      [276,6,"기본요금","giá mở cửa",118],[277,6,"노선도","bản lộ trình",118],[278,6,"골목","ngõ, hẻm",118],[279,6,"모통이","góc đường",118],[280,6,"건널목","nơi giao nhau giữa đường bộ va đường sắt",118],
+      [281,6,"삼거리","ngã ba",118],[282,6,"버스전용도로","đường dành riêng cho xe buýt",118],[283,6,"오른쪽으로 가다","đi về bên phải",118],[284,6,"우회전하다","rẽ phải",118],[285,6,"왼쪽으로 가다","đi về bên trái",118],
+      [286,6,"좌회전하다","rẽ trái",118],[287,6,"똑바로 가다","đi thẳng",118],[288,6,"직진하다","đi thẳng",118],[289,6,"곧장 가다","đi thẳng",118],[290,6,"쭉 가다","đi thẳng",118],
+      [291,6,"지나가다","đi qua, vượt qua",118],[292,6,"건너가다","đi băng qua, sang đường",118],[293,6,"돌아가다","quay lại",118],[294,6,"유턴하다","quay đầu",118],[295,6,"나가다","đi ra",118],
+      [296,6,"나오다","xuất hiện",118],[297,6,"난타","loại hình nghệ thuật hiện đại sử dugj dụng cụ nấu ăn làm nhạc cụ",136],[298,6,"담요","chăn, mền",136],[299,6,"덕수궁","cung deoksu",136],[300,6,"(모통이를) 돌다","quay đầu xe tại góc đường",136],
+      [301,6,"발표회","buổi phát biểu",136],[302,6,"배달원","nhân viên giao hàng",136],[303,6,"색연필","bút chì màu",136],[304,6,"올림픽공원","công viên omlympic",136],[305,6,"월드컵경기장","sân vận động worldcup",136],
+      [306,6,"콩잎","lá đậu",136],[307,6,"BRT 급행버스","xe buýt nhanh",136],[308,7,"국제전화","điện thoại quốc tế",138],[309,7,"시외전화","điện thoại liên tỉnh",138],[310,7,"시내전화","điện thoại nội hạt",138],
+      [311,7,"국가 번호","mã vùng quốc gia",138],[312,7,"지역 번호","mã vùng khu vực",138],[313,7,"통화하다","nói chuyện điện thoại",138],[314,7,"통화 중이다","máy bận",138],[315,7,"자리에 없다/ 안 계시다","không có mặt/ vắng mặt",138],
+      [316,7,"연결하다","kết nối",138],[317,7,"메시지를 남기다","để lại tin nhắn",138],[318,7,"번호를 누르다","bấm số",138],[319,7,"별표","phím sao (*)",138],[320,7,"우물 정자","phím thăng (#)",138],
+      [321,7,"문자 메시지가 오다","có tin nhắn",138],[322,7,"문자메시지를 보내다","gửi tin nhắn",138],[323,7,"전화기를 끄다","tắt điện thoại",138],[324,7,"진등으로 하다","chế độ rung",138],[325,7,"배터리가 나가다","hết pin",138],
+      [326,7,"곧","ngay, sắp",156],[327,7,"관광","du lịch",156],[328,7,"끄다","tắt điện thoại",156],[329,7,"나가다","đi ra",156],[330,7,"느리다","chậm, muộn",156],
+      [331,7,"담당자","người phụ trách",156],[332,7,"드림","kính thư",156],[333,7,"메모","ghi nhớ, tóm tắt",156],[334,7,"물어보다","hỏi",156],[335,7,"부탁드리다","nhờ",156],
+      [336,7,"비행기표","vé máy bay",156],[337,7,"빌리다","mượn",156],[338,7,"상품","sản phẩm",156],[339,7,"성함","họ tên",156],[340,7,"시티 투어 버스","xe buýt đi tham quan trong thành phố",156],
+      [341,7,"안내하다","hướng dẫn",156],[342,7,"에 대해서","về, đối với",156],[343,7,"연락드리다","liên lạc",156],[344,7,"연락처","địa chỉ liên lạc",156],[345,7,"예약되다","được đặt trước",156],
+      [346,7,"예약하다","đặt trước",156],[347,7,"외출 중이다","đang đi ra ngoài",156],[348,7,"이용하다","sử dụng",156],[349,7,"취소하다","hủy bỏ",156],[350,7,"투어","chuyến du lịch",156],
+      [351,7,"팩스","Fax",156],[352,7,"확인하다","xác nhận, chứng thực",156],[353,8,"멜로 영화","phim tâm lý xã hội",159],[354,8,"공포 영화","phim kinh dị",159],[355,8,"에스에프(SF) 영화","phim khoa học viễn tưởng",159],
+      [356,8,"액션 영화","phim hành động",159],[357,8,"코미디 영화","phim hài",159],[358,8,"애니메이션 영화","phim hoạt hình",159],[359,8,"영화 제목","tên phim",159],[360,8,"영화감독","đạo diễn phim",159],
+      [361,8,"영화배우","diễn viên phim",159],[362,8,"팬","người hâm mộ",159],[363,8,"연기하다","diễn xuất",159],[364,8,"상영하다","trình chiếu",159],[365,8,"매표소","nơi bán vé",159],
+      [366,8,"영화 표","vé xem phim",159],[367,8,"개봉하다","công chiếu, phát hành",159],[368,8,"기쁘다","vui, mừng",159],[369,8,"슬프다","buồn",159],[370,8,"행복하다","hạnh phúc",159],
+      [371,8,"속상하다","ấm ức, tủi thân",159],[372,8,"즐겁다","vui, mừng",159],[373,8,"지루하다","buồn tẻ",159],[374,8,"외롭다","cô đơn",159],[375,8,"우울하다","buồn rầu",159],
+      [376,8,"심심하다","buồn chán ( không có việc gì làm)",159],[377,8,"무섭다","sợ hãi",159],[378,8,"놀라다","ngạc nhiên",159],[379,8,"웃기다","buồn cười",159],[380,8,"신나다","thích thú, hứng khởi",159],
+      [381,8,"화나다","giận dữ, cáu gắt",159],[382,8,"졸리다","buồn ngủ",159],[383,8,"그립다","nhớ nhung",159],[384,8,"값","giá",176],[385,8,"검색하다","tìm kiếm",176],
+      [386,8,"경치","cảnh trí",176],[387,8,"기사","bài báo",176],[388,8,"날씬하다","thon thả, gầy",176],[389,8,"매진","bán hết",176],[390,8,"미래","tương lai",176],
+      [391,8,"바다낚시","câu cá ở biển",176],[392,8,"상상하다","tưởng tượng",176],[393,8,"상영 시간","giờ chiếu",176],[394,8,"소중하다","quý trọng",176],[395,8,"속","trong",176],
+      [396,8,"애인","người yêu",176],[397,8,"연기","diễn xuất",176],[398,8,"예매","việc đặt mua trước",176],[399,8,"우주","vũ trụ",176],[400,8,"이별","chia ly",176],
+      [401,8,"인기","có sức hút, được yêu thích",176],[402,8,"잘생기다","đẹp trai",176],[403,8,"전쟁","chiến tranh",176],[404,8,"최고","tốt nhất, tuyệt nhất",176],[405,8,"판매","bán",176],
+      [406,8,"편","tập",176],[407,9,"휴일","Ngày nghỉ",179],[408,9,"공휴일","Ngày lễ",179],[409,9,"기념일","Ngày kỉ niệm",179],[410,9,"연휴","Kid nghỉ",179],
+      [411,9,"개천절","Ngày lập quốc",179],[412,9,"광복절","Ngay giải phóng",179],[413,9,"현중일","Ngày thương binh liệt sĩ",179],[414,9,"스승의 날","ngày nhà giáo",179],[415,9,"한글날","ngày hangeul",179],
+      [416,9,"설","tết",179],[417,9,"추석 / 한가위","trung thu",179],[418,9,"떡국","canh bánh tteok",179],[419,9,"송편","bánh songpyeon",179],[420,9,"윷놀이","trò chơi yut",179],
+      [421,9,"연날리기","trò thả diều",179],[422,9,"강강술래","múa vòng tròn",179],[423,9,"씨름","môn đấu vật",179],[424,9,"세배를 하다","lạy mừng ông bà bố mẹ đầu năm mới",179],[425,9,"세뱃돈을 받다","Nhận tiền mừng tuổi",179],
+      [426,9,"복을 받다","nhận may mẵn, hạnh phúc",179],[427,9,"소원을 빌다","ước, cầu mong",179],[428,9,"차례를 지내다","cúng tổ tiên",179],[429,9,"고향에 내려가다 / 올라가다","về quê",179],[430,9,"민족 대이동","về quê",179],
+      [431,9,"성묘를 가다","tảo mộ",179],[432,9,"개교기념일","ngày thành lập trường",196],[433,9,"글쓰기 대회","cuộc thi viết",196],[434,9,"더위팔기","bán cái nóng",196],[435,9,"동해","biển đông",196],
+      [436,9,"땅콩","lạc",196],[437,9,"문화 체험","trải nghiệm văn hóa",196],[438,9,"묵다","trọ, ở",196],[439,9,"민속놀이","trò chơi dân gian",196],[440,9,"보름달","trăng rằm",196],
+      [441,9,"부럼","quả hạch",196],[442,9,"부침개","bánh xèo",196],[443,9,"(차가) 밀리다","kẹt (xe)",196],[444,9,"서해","biển tây",196],[445,9,"성탄절","lễ giáng sinh",196],
+      [446,9,"세배","vái lạy",196],[447,9,"식물원","vườn thực vật",196],[448,9,"약식","món ăn bỏ dưỡng",196],[449,9,"연날리기","thả diều",196],[450,9,"오곡밥","cơm ngũ cốc",196],
+      [451,9,"음력","âm lịch",196],[452,9,"이동","di chuyển",196],[453,9,"입에 맞다","hợp khẩu vị",196],[454,9,"쥐불놀이","trò đốt ông bơ",196],[455,9,"차례 (제사)","cúng, tế lễ",196],
+      [456,9,"콘도","condo, nhà nghỉ",196],[457,9,"학비","học phí",196],[458,9,"호두","quả óc chó",196],[459,9,"회식","liên hoan",196],[460,10,"긴 머리","tóc dài",198],
+      [461,10,"짧은 머리","tóc ngắn",198],[462,10,"단발머리","tóc tém",198],[463,10,"파마머리","tóc uốn",198],[464,10,"생머리","tóc thẳng",198],[465,10,"곱슬머리","tóc xoăn",198],
+      [466,10,"머리","đầu",198],[467,10,"체격","dáng người",198],[468,10,"보통이다","binh thường",198],[469,10,"날씬하다","mảnh mai",198],[470,10,"통통하다","đầy đặn",198],
+      [471,10,"모습","dáng vẻ",198],[472,10,"잘생기다","đẹp trai",198],[473,10,"멋있다","có phong cách",198],[474,10,"예쁘다","đẹp trai",198],[475,10,"귀엽다","dễ thương",198],
+      [476,10,"닮다","giống",198],[477,10,"사랑스럽다","đáng yêu",198],[478,10,"빨간색","màu đỏ",199],[479,10,"노란색","màu vàng",199],[480,10,"파란색","màu xanh lam",199],
+      [481,10,"하얀색","màu trắng",199],[482,10,"까만색","màu đen",199],[483,10,"녹색","màu xanh lá cây",199],[484,10,"갈색","màu nâu",199],[485,10,"본홍색","màu hồng",199],
+      [486,10,"회색","màu xám",199],[487,10,"보라색","màu tím",199],[488,10,"주황색","màu cam",199],[489,10,"베이지색","màu be",199],[490,10,"입다","mặc",199],
+      [491,10,"벗다","cởi bỏ",199],[492,10,"신다","đi, mang",199],[493,10,"쓰다","đội",199],[494,10,"끼다","đeo ( găng tay)",199],[495,10,"차다","đeo (đồng hồ)",199],
+      [496,10,"가죽","danh thiếp",216],[497,10,"다이어트","ăn kiêng",216],[498,10,"메다","đeo, khoác",216],[499,10,"부지런하다","cần cù, chăm chỉ",216],[500,10,"선풍기","quạt máy",216],
+      [501,10,"열쇠고리","móc treo khóa",216],[502,10,"운동복","quần áo thể thao",216],[503,10,"주머니","túi",216],[504,10,"지퍼","khóa kéo",216],[505,10,"활발하다","nhanh nhẹn, hoạt bát",216],
+      [506,11,"국내 여행","du lịch trong nước",218],[507,11,"신혼여행","Tuần trăng mật",218],[508,11,"가족 여행","du lịch gia đình",218],[509,11,"해외여행","du lịch nước ngoài",218],[510,11,"배낭여행","du lịch kiểu phượt",218],
+      [511,11,"여행 상품","chương trình du lịch",218],[512,11,"호텔","khách sạn",218],[513,11,"민박","ở nhà dân",218],[514,11,"콘도","Nhà nghỉ",218],[515,11,"1박 2일","2 ngày1 đêm",218],
+      [516,11,"관광지","điểm du lịch",218],[517,11,"입장료","tiền vé vào cửa",218],[518,11,"여행사","công ty du lịch",218],[519,11,"여행 패키지","gói du lịch",218],[520,11,"조식","bữa sáng",218],
+      [521,11,"중식","bữa trưa",218],[522,11,"석식","bữa tối",218],[523,11,"보험","bảo hiểm",218],[524,11,"비상약","thuốc dự phòng",218],[525,11,"신용카트","thẻ tín dụng",218],
+      [526,11,"슬리퍼","dép lê",218],[527,11,"세면도구","đồ rửa mặt",218],[528,11,"선글라스","kính râm",218],[529,11,"카메라","máy ảnh",218],[530,11,"환전","đổi tiền",218],
+      [531,11,"비행기 표","vé máy bay",218],[532,11,"가방을 싸다","đóng đồ",218],[533,11,"여권을 만들다","làm hộ chiếu",218],[534,11,"비자를 받다","nhận visa",218],[535,11,"궁전","Cung điện",236],
+      [536,11,"독립광장","quảng trường đôc lập",236],[537,11,"마차","xe ngựa",236],[538,11,"문화재","di sản văn hóa",236],[539,11,"방문","thăm viếng",236],[540,11,"쇼","buổi trình diễn",236],
+      [541,11,"약수","nước suối",236],[542,11,"유람선","du thuyền",236],[543,11,"일정","lịch trình",236],[544,11,"일출","mặt trời mọc",236],[545,11,"전통 놀이","trò chơi truyền thống",236],
+      [546,11,"한옥","nhà truyền thống Hàn Quốc",236],[547,12,"도서관","Thư viện",238],[548,12,"공원","công viên",238],[549,12,"미술관","bảo tàng mỹ thuật",238],[550,12,"박물관","bảo tàng",238],
+      [551,12,"연주회장","nhà hát",238],[552,12,"기숙사","ký túc xá",238],[553,12,"극장","rạp chiếu phim",238],[554,12,"병원","bệnh viện",238],[555,12,"공항","sân bay",238],
+      [556,12,"질서를 지키다","giữ trật tự",238],[557,12,"조용히 하다","giữ yên lặng",238],[558,12,"떠들다","làm ồn",238],[559,12,"방해하다","gây cản trở",238],[560,12,"금연하다","cấm hút thuốc",238],
+      [561,12,"손을 대다","chạm tay",238],[562,12,"개를 데려가다","dắt chó theo",238],[563,12,"강","sông",256],[564,12,"공중목욕탕","nhà tắm công cộng",256],[565,12,"그림","bức tranh",256],
+      [566,12,"뒷문","cửa sau",256],[567,12,"면회","gặp mặt, thăm nuôi",256],[568,12,"반납","trả lại, nộp lại",256],[569,12,"병실","phòng bệnh",256],[570,12,"앞문","cửa trước",256],
+      [571,12,"연주회","buổi hòa nhạc",256],[572,12,"왜냐하면","đó là vì",256],[573,12,"음악회","buổi biểu diễn ca nhạc",256],[574,12,"이륙하다","cất cánh",256],[575,12,"이번","lần này",256],
+      [576,12,"입원하다","nhập viện",256],[577,12,"작품","tác phẩm",256],[578,12,"절대로","tuyệt đối",256],[579,12,"환자","bệnh nhân",256],[580,13,"인구","dân số",258],
+      [581,13,"면적","diện tích",258],[582,13,"위치","vị trí",258],[583,13,"물가","vật giá",258],[584,13,"지역 번호","vùng, khu vực",258],[585,13,"중심지","Khu trung tâm",258],
+      [586,13,"육지","lục địa",258],[587,13,"바다","biển",258],[588,13,"섬","đảo",258],[589,13,"최고","cao nhất",258],[590,13,"최대","tối đa",258],
+      [591,13,"수도","thủ đô",258],[592,13,"도시","thành phố",258],[593,13,"시골","nông thôn",258],[594,13,"공업","công nghiệp",258],[595,13,"상업","thương nghiệp",258],
+      [596,13,"농업","nông nghiệp",258],[597,13,"관광업","ngành du lịch",258],[598,13,"유명하다","nổi tiếng",258],[599,13,"경치가 아름답다","phong cảnh đẹp",258],[600,13,"역사가 깊다","lịch sử lâu đời",258],
+      [601,13,"동","đông",258],[602,13,"서","tây",258],[603,13,"남","nam",258],[604,13,"북","bắc",258],[605,13,"(감기가) 낫다","đỡ cảm hơn",276],
+      [606,13,"경제 자유 구역","khu vực kinh tế tự do",276],[607,13,"국제 무역항","cảng thương mại quốc tế",276],[608,13,"굽다","nung, nướng",276],[609,13,"단군신화","thần thoại Tangun",276],[610,13,"단군왕검","Tangun Wanggeon",276],
+      [611,13,"단오","tết đoan ngọ",276],[612,13,"도자기","đồ gốm sứ",276],[613,13,"가마","lò nung",276],[614,13,"불꽃 축제","lễ hội pháo hoa",276],[615,13,"(얼굴이) 붓다","bị sưng",276],
+      [616,13,"비엔날례","triển lãm mở cách năm",276],[617,13,"상업 도시","thành phố thương nghiệp",276],[618,13,"예술","nghệ thuật",276],[619,13,"예전","trước đây",276],[620,13,"진흙","đất sét",276],
+      [621,13,"해수욕장","bãi tắm",276],[622,14,"진학","lên lớp",278],[623,14,"유학","du học",278],[624,14,"어학연수","học tiếng",278],[625,14,"대학원","cao học",278],[626,14,"연구자","nhà nghiên cứu",278],
+      [627,14,"변호사","luật sư",278],[628,14,"아나운서","phát thanh viên",278],[629,14,"미용사","chuyên viên trang điểm",278],[630,14,"경영자","Người kinh doanh",278],[631,14,"주부","nội trợ",278],
+      [632,14,"여행사","công ty du lịch",278],[633,14,"항공사","Hãng hàng không",278],[634,14,"신문사","tòa soạn báo",278],[635,14,"방송국","đài truyền hình",278],[636,14,"호텔","khách sạn",278],
+      [637,14,"출판사","nhà xuất bản",278],[638,14,"무역 회사","công ty thương mại",278],[639,14,"건설 회사","công ty xây dựng",278],[640,14,"계획투자부","bộ kế hoạch đầu tư",278],[641,14,"컨설팅 회사","công ty tư vấn",278],
+      [642,14,"공사","tổng cục",278],[643,14,"산업 단지","khu công nghiệp",278],[644,14,"협력 회사","công ty liên doanh",278],[645,14,"외국 투자 회사","công ty đầu tư nước ngoài",278],[646,14,"합작사","công ty liên doanh",278],
+      [647,14,"과목","môn học",296],[648,14,"관광지","điểm du lịch",296],[649,14,"글쓰기","viết văn",296],[650,14,"기타","khác",296],[651,14,"꿈","giấc mơ",296],
+      [652,14,"끊다","ngắt, ngưng",296],[653,14,"내려가다","đi xuống",296],[654,14,"다녀오다","đi rồi về",296],[655,14,"대상","giải nhất",296],[656,14,"동안","trong suốt",296],
+      [657,14,"등록금","tiền học phí",296],[658,14,"벌써","đã, rồi",296],[659,14,"봉사 활동","Hoạt động tình nguyện",296],[660,14,"상","giải thưởng",296],[661,14,"언제든지","bất kỳ lúc nào",296],
+      [662,14,"우수상","giải xuất sắc",296],[663,14,"운동장","sân vận động worldcup",296],[664,14,"응원","cổ vũ",296],[665,14,"인기상","giải được nhiều người yêu thích",296],[666,14,"일시","ngày giờ",296],
+      [667,14,"입학","nhập học",296],[668,14,"자르다","cắt",296],[669,14,"졸업","tốt nghiệp",296],[670,14,"최우수상","giải xuất sắc nhất",296],[671,14,"취직","xin việc",296],
+      [672,14,"특히","đặc biệt",296],[673,14,"학기","học kì",296],[674,15,"익숙하다","quen dần",298],[675,15,"적응하다","thích ứng",298],[676,15,"이숙해지다","quen dần",298],[677,15,"외롭다","cô đơn",298],[678,15,"낯설다","lạ lẫm",298],
+      [679,15,"불편하다","bất tiện",298],[680,15,"외국인 등록증","thẻ đăng kí người nước ngoài",298],[681,15,"추입국관리사무소","Phòng quản lý xuất nhập cảnh",298],[682,15,"교통 카드","thẻ giao thông",298],[683,15,"현금카트","thẻ tiền mặt",298],
+      [684,15,"통장을 만들다","làm sổ tài khoản",298],[685,15,"환전하다","đổi tiền",298],[686,15,"기숙사","kí túc xá",298],[687,15,"자취","nhà thuê tự nấu ăn",298],[688,15,"하숙집","nhà trọ",298],
+      [689,15,"위치","vị trí",298],[690,15,"룸메이트","bạn cùng phòng",298],[691,15,"보증금","tiền đặt cọc",298],[692,15,"월세","thuê trả tiền từng tháng",298],[693,15,"비용","chi phí",298],
+      [694,15,"인터넷 요금","tiền mạng",298],[695,15,"가스 요금","tiền gas",298],[696,15,"전기 요금","Tiền điện",298],[697,15,"수도 요금","tiền nước",298],[698,15,"가능하다","Khả năng",316],
+      [699,15,"궁금하다","thắc mắc",316],[700,15,"그릇","bát",316],[701,15,"답변","trả lời",316],[702,15,"따로","riêng rẽ",316],[703,15,"똑똑하다","thông minh",316],
+      [704,15,"마다","mỗi",316],[705,15,"문의","hỏi",316],[706,15,"비다","trống, rỗng",316],[707,15,"비용이 들다","tốn chi phí",316],[708,15,"생기다","xảy ra",316],
+      [709,15,"신경 쓰다","để tâm, chú ý",316],[710,15,"아끼다","tiết kiệm",316],[711,15,"요금을 내다","trả phí",316],[712,15,"이사하다","chuyển nhà",316],[713,15,"잘되다","Diễn ra tốt đẹp",316],
+      [714,15,"주인","Người chủ",316],[715,15,"직접","Trực tiếp",316],[716,15,"포함되다","Bao gồm",316],[717,15,"혹시","Liệu rằng",316]
+    ];
+
+    const VOCAB = RAW_DOCX_VOCAB.map(([id, lesson, word, meaning, page]) => {
+      const cleanWord = String(word).replace(/[()]/g, "").trim();
+      return {
+        id,
+        lesson,
+        page,
+        word,
+        speakWord: cleanWord.split("/")[0].trim(),
+        meaning,
+        exampleKo: `${cleanWord.split("/")[0].trim()}에 대해 공부해요.`,
+        exampleVi: `Học về "${meaning}" (Bài ${lesson}, tr. ${page}).`,
+      };
+    });
+
+    const STORAGE_PROGRESS = "kr_vocab_progress_v2";
+    const STORAGE_EXAMPLES = "kr_vocab_custom_examples_v2";
+    const STORAGE_DRAFTS = "kr_vocab_drafts_v2";
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch { return fallback; }
+    }
+    function saveJson(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    const state = {
+      mode: "flashcard",
+      selectedLessons: new Set(),
+      filtered: [...VOCAB],
+      progress: loadJson(STORAGE_PROGRESS, {}),
+      customExamples: loadJson(STORAGE_EXAMPLES, {}),
+      drafts: loadJson(STORAGE_DRAFTS, {}),
+      fcIndex: 0,
+      fcFlipped: false,
+      autoPronounce: false,
+      autoPronounceBack: true,
+      autoPlaying: false,
+      autoPlayTimer: null,
+      autoAdvanceTimer: null,
+      quiz: {
+        dir: "ko2vi",
+        count: "all",
+        autoRead: false,
+        queue: [],
+        completedIds: new Set(),
+        totalTarget: 0,
+        current: null,
+        answered: false,
+        correctCount: 0,
+        totalAnswered: 0,
+        rec: null,
+        listening: false,
+      },
+      typing: { index: 0, lastSpokenHangul: "" },
+      puzzle: { index: 0, selected: [], pool: [], correct: 0, wrong: 0 },
+      sentence: { index: 0 },
+      speaking: {
+        mode: "word",
+        modes: [
+          { id: "word", label: "Từ vựng" },
+          { id: "sentence", label: "Câu ví dụ" },
+          { id: "qa", label: "Hỏi – Đáp" },
+          { id: "situation", label: "Tình huống" },
+          { id: "reflex", label: "Phản xạ" },
+          { id: "custom", label: "Tự đặt câu" },
+        ],
+        index: 0,
+        rec: null,
+        active: false,
+      },
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function clearAutoAdvance() {
+      if (state.autoAdvanceTimer) {
+        clearTimeout(state.autoAdvanceTimer);
+        state.autoAdvanceTimer = null;
+      }
+    }
+
+    function scheduleAutoAdvance(fn, delay = 900) {
+      clearAutoAdvance();
+      if (!document.getElementById("auto-advance-toggle")?.checked) return;
+      state.autoAdvanceTimer = setTimeout(fn, delay);
+    }
+
+    function speakKorean(text, rate = 0.92, onEnd = null) {
+      if (!text || !("speechSynthesis" in window)) {
+        if (onEnd) onEnd();
+        return null;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(String(text).trim());
+        u.lang = "ko-KR";
+        u.rate = rate;
+        if (onEnd) u.onend = onEnd;
+        window.speechSynthesis.speak(u);
+        return u;
+      } catch {
+        if (onEnd) onEnd();
+        return null;
+      }
+    }
+
+    function stopAutoPlayDeck() {
+      state.autoPlaying = false;
+      if (state.autoPlayTimer) {
+        clearTimeout(state.autoPlayTimer);
+        state.autoPlayTimer = null;
+      }
+      if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch {} }
+      const btn = document.getElementById("auto-play-btn");
+      if (btn) btn.textContent = "▶️ Đọc liên tục";
+    }
+
+    function toggleAutoPlayDeck() {
+      if (state.autoPlaying) {
+        stopAutoPlayDeck();
+        showToast("Đã dừng đọc liên tục.");
+        return;
+      }
+      if (!state.filtered.length) return;
+      state.autoPlaying = true;
+      const btn = document.getElementById("auto-play-btn");
+      if (btn) btn.textContent = "⏹️ Dừng đọc";
+      const step = () => {
+        if (!state.autoPlaying || !state.filtered.length) return;
+        const item = currentFc();
+        speakKorean(item?.word, 0.9, () => {
+          if (!state.autoPlaying) return;
+          state.autoPlayTimer = setTimeout(() => {
+            if (!state.autoPlaying) return;
+            state.fcIndex = (state.fcIndex + 1) % state.filtered.length;
+            state.fcFlipped = false;
+            renderFlashcard();
+            step();
+          }, 700);
+        });
+      };
+      step();
+    }
+
+    function renderHeaderProgress() {
+      const done = VOCAB.filter((v) => state.progress[v.id] === "mastered").length;
+      document.getElementById("progress-badge").textContent = `${done} / ${VOCAB.length} đã nắm`;
+    }
+
+    function renderLessonChips() {
+      const wrap = document.getElementById("lesson-chips");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      const allActive = state.selectedLessons.size === 0;
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.textContent = "Tất cả";
+      allBtn.className = `px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${allActive ? "bg-slate-900 text-white border-slate-900 shadow-sm" : "bg-white hover:bg-slate-50 text-slate-600 border-slate-200"}`;
+      allBtn.onclick = () => {
+        state.selectedLessons.clear();
+        renderLessonChips();
+        applyFilters();
+      };
+      wrap.appendChild(allBtn);
+
+      for (let i = 1; i <= 15; i++) {
+        const active = state.selectedLessons.has(i);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = `Bài ${i}`;
+        btn.className = `px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${active ? "bg-slate-900 text-white border-slate-900 shadow-sm" : "bg-white hover:bg-slate-50 text-slate-600 border-slate-200"}`;
+        btn.onclick = () => {
+          if (state.selectedLessons.has(i)) state.selectedLessons.delete(i);
+          else state.selectedLessons.add(i);
+          renderLessonChips();
+          applyFilters();
+        };
+        wrap.appendChild(btn);
+      }
+
+      const labelEl = document.getElementById("selected-lessons-label");
+      if (labelEl) {
+        if (state.selectedLessons.size === 0) {
+          labelEl.textContent = "Tất cả bài (1 – 15)";
+        } else {
+          const sorted = [...state.selectedLessons].sort((a, b) => a - b);
+          labelEl.textContent = `Đã chọn ${sorted.length} bài: ${sorted.map((n) => `Bài ${n}`).join(", ")}`;
+        }
+      }
+    }
+
+    function applyFilters() {
+      stopAutoPlayDeck();
+      const q = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+      document.getElementById("clear-search-btn")?.classList.toggle("hidden", !q);
+      state.filtered = VOCAB.filter((v) => {
+        if (state.selectedLessons.size > 0 && !state.selectedLessons.has(v.lesson)) return false;
+        if (q && !`${v.word} ${v.meaning} bài ${v.lesson}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (!state.filtered.length) state.filtered = [...VOCAB];
+      document.getElementById("filter-count").textContent = String(state.filtered.length);
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      state.typing.index = 0;
+      state.puzzle.index = 0;
+      state.sentence.index = 0;
+      state.speaking.index = 0;
+      renderCurrentMode();
+    }
+
+    function clearSearch() { document.getElementById("search-input").value = ""; applyFilters(); }
+    function resetFilters() {
+      document.getElementById("search-input").value = "";
+      state.selectedLessons.clear();
+      renderLessonChips();
+      applyFilters();
+    }
+
+    function setMode(mode) {
+      clearAutoAdvance();
+      stopAutoPlayDeck();
+      if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch {} }
+      if (state.speaking.active && state.speaking.rec) { try { state.speaking.rec.stop(); } catch {} }
+      if (state.quiz.listening && state.quiz.rec) { try { state.quiz.rec.stop(); } catch {} }
+      state.mode = mode;
+      document.querySelectorAll(".mode-tab").forEach((btn) => {
+        const active = btn.dataset.mode === mode;
+        btn.className = `mode-tab px-3.5 py-2 rounded-xl font-semibold whitespace-nowrap transition ${active ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100"}`;
+      });
+      document.querySelectorAll(".mode-view").forEach((v) => v.classList.add("hidden"));
+      document.getElementById(`view-${mode}`)?.classList.remove("hidden");
+      renderCurrentMode();
+    }
+
+    function renderCurrentMode() {
+      if (state.mode === "flashcard") renderFlashcard();
+      else if (state.mode === "quiz") startQuiz();
+      else if (state.mode === "typing") renderTyping();
+      else if (state.mode === "puzzle") renderPuzzle();
+      else if (state.mode === "sentence") renderSentence();
+      else if (state.mode === "speaking") renderSpeaking();
+      else if (state.mode === "progress") renderProgress();
+      else if (state.mode === "list") renderList();
+    }
+
+    // FLASHCARD
+    function currentFc() { return state.filtered[state.fcIndex % state.filtered.length]; }
+    function renderFlashcard() {
+      const item = currentFc();
+      if (!item) return;
+      document.getElementById("card-3d").classList.toggle("is-flipped", state.fcFlipped);
+      document.getElementById("fc-lesson").textContent = `Bài ${item.lesson}`;
+      document.getElementById("fc-counter").textContent = `${(state.fcIndex % state.filtered.length) + 1} / ${state.filtered.length}`;
+      document.getElementById("fc-word").textContent = item.word;
+      document.getElementById("fc-back-word").textContent = item.word;
+      document.getElementById("fc-meaning").textContent = item.meaning;
+      document.getElementById("fc-example-ko").textContent = item.exampleKo;
+      document.getElementById("fc-example-vi").textContent = item.exampleVi;
+      document.getElementById("fc-meta-footer").textContent = `Bài ${item.lesson}`;
+      const pill = document.getElementById("fc-status-pill");
+      const st = state.progress[item.id];
+      if (st === "mastered") { pill.textContent = "Đã nắm"; pill.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800"; pill.classList.remove("hidden"); }
+      else if (st === "review") { pill.textContent = "Cần ôn"; pill.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800"; pill.classList.remove("hidden"); }
+      else pill.classList.add("hidden");
+    }
+    function flipCard() {
+      state.fcFlipped = !state.fcFlipped;
+      document.getElementById("card-3d").classList.toggle("is-flipped", state.fcFlipped);
+      if (state.fcFlipped && state.autoPronounceBack) speakKorean(currentFc()?.word, 0.92);
+    }
+    function nextCard() { stopAutoPlayDeck(); state.fcIndex = (state.fcIndex + 1) % state.filtered.length; state.fcFlipped = false; renderFlashcard(); if (state.autoPronounce) speakKorean(currentFc().word); }
+    function prevCard() { stopAutoPlayDeck(); state.fcIndex = (state.fcIndex - 1 + state.filtered.length) % state.filtered.length; state.fcFlipped = false; renderFlashcard(); if (state.autoPronounce) speakKorean(currentFc().word); }
+    function shuffleFiltered() {
+      stopAutoPlayDeck();
+      for (let i = state.filtered.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [state.filtered[i], state.filtered[j]] = [state.filtered[j], state.filtered[i]]; }
+      state.fcIndex = 0; state.fcFlipped = false; renderFlashcard(); showToast("Đã trộn thẻ.");
+    }
+    function toggleAutoPronounce() { state.autoPronounce = Boolean(document.getElementById("auto-pronounce-toggle")?.checked); }
+    function toggleAutoPronounceBack() { state.autoPronounceBack = Boolean(document.getElementById("auto-pronounce-back-toggle")?.checked); }
+    function markCard(st) {
+      const item = currentFc();
+      state.progress[item.id] = st;
+      saveJson(STORAGE_PROGRESS, state.progress);
+      renderHeaderProgress();
+      showToast(st === "mastered" ? `Đã nắm "${item.word}"` : `Cần ôn "${item.word}"`);
+      setTimeout(nextCard, 200);
+    }
+
+    // QUIZ
+    function toggleQuizAutoRead() { state.quiz.autoRead = Boolean(document.getElementById("quiz-autoread")?.checked); }
+    function makeQuizQuestion(item, dir) {
+      const pool = VOCAB.filter((v) => v.id !== item.id);
+      const distractors = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
+      const choices = [item, ...distractors].sort(() => Math.random() - 0.5).map((v) => ({
+        id: v.id,
+        label: dir === "ko2vi" ? v.meaning : v.word,
+        speakText: v.word,
+      }));
+      return { item, dir, choices };
+    }
+    function startQuiz() {
+      clearAutoAdvance();
+      const q = state.quiz;
+      q.dir = document.getElementById("quiz-dir")?.value || "ko2vi";
+      q.count = document.getElementById("quiz-count")?.value || "all";
+      const pool = [...state.filtered].sort(() => Math.random() - 0.5);
+      const selected = q.count === "all" ? pool : pool.slice(0, Math.min(Number(q.count), pool.length));
+      q.totalTarget = selected.length;
+      q.completedIds = new Set();
+      q.correctCount = 0;
+      q.totalAnswered = 0;
+      q.queue = selected.map((item) => makeQuizQuestion(item, q.dir));
+      document.getElementById("quiz-summary").classList.add("hidden");
+      document.getElementById("quiz-active").classList.remove("hidden");
+      nextQuizQuestion();
+    }
+    function nextQuizQuestion() {
+      clearAutoAdvance();
+      const q = state.quiz;
+      if (!q.queue.length) {
+        document.getElementById("quiz-active").classList.add("hidden");
+        document.getElementById("quiz-summary").classList.remove("hidden");
+        document.getElementById("quiz-summary-text").textContent = `Đúng ${q.correctCount} / ${q.totalAnswered} lượt trả lời · Hoàn thành ${q.completedIds.size} / ${q.totalTarget} từ.`;
+        return;
+      }
+      q.current = q.queue.shift();
+      q.answered = false;
+      renderQuizQuestion();
+    }
+    function speakCurrentQuizPrompt() {
+      const cur = state.quiz.current;
+      if (!cur) return;
+      if (cur.dir === "ko2vi") speakKorean(cur.item.word, 0.92);
+      else readQuizOptionsSequentially(0);
+    }
+    function readQuizOptionsSequentially(idx) {
+      const cur = state.quiz.current;
+      if (!cur || idx >= cur.choices.length) return;
+      const btns = document.querySelectorAll(".quiz-opt-btn");
+      btns.forEach((b, i) => b.classList.toggle("ring-2", i === idx));
+      speakKorean(cur.choices[idx].speakText, 0.92, () => {
+        btns.forEach((b) => b.classList.remove("ring-2"));
+        setTimeout(() => readQuizOptionsSequentially(idx + 1), 180);
+      });
+    }
+    function renderQuizQuestion() {
+      const q = state.quiz;
+      const cur = q.current;
+      const done = q.completedIds.size;
+      const pct = q.totalTarget ? Math.round((done / q.totalTarget) * 100) : 0;
+      document.getElementById("quiz-progress-text").textContent = `Đã xong ${done}/${q.totalTarget}`;
+      document.getElementById("quiz-progress-bar").style.width = `${pct}%`;
+      document.getElementById("quiz-question-num").textContent = `Câu ${q.totalAnswered + 1} · Còn ${q.queue.length + 1} câu`;
+      document.getElementById("quiz-prompt").textContent = cur.dir === "ko2vi" ? cur.item.word : cur.item.meaning;
+      document.getElementById("quiz-feedback").classList.add("hidden");
+      document.getElementById("quiz-next-btn").classList.add("hidden");
+      document.getElementById("quiz-speech-status").textContent = "";
+
+      const wrap = document.getElementById("quiz-options");
+      wrap.innerHTML = "";
+      cur.choices.forEach((ch) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt-btn px-4 py-3 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-left font-semibold text-sm transition ring-slate-900";
+        btn.innerHTML = cur.dir === "vi2ko" ? `<span class="font-kr text-lg">${ch.label}</span>` : ch.label;
+        btn.onclick = () => handleQuizAnswer(ch.id, btn);
+        wrap.appendChild(btn);
+      });
+
+      if (q.autoRead) {
+        if (cur.dir === "ko2vi") speakKorean(cur.item.word, 0.92);
+        else setTimeout(() => readQuizOptionsSequentially(0), 250);
+      }
+    }
+    function handleQuizAnswer(chosenId, btnEl) {
+      const q = state.quiz;
+      if (q.answered) return;
+      q.answered = true;
+      if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch {} }
+      const cur = q.current;
+      const isCorrect = chosenId === cur.item.id;
+      q.totalAnswered++;
+
+      document.querySelectorAll(".quiz-opt-btn").forEach((b) => { b.disabled = true; b.classList.remove("ring-2"); });
+      const fb = document.getElementById("quiz-feedback");
+      fb.classList.remove("hidden");
+
+      if (isCorrect) {
+        q.correctCount++;
+        btnEl.className = "quiz-opt-btn px-4 py-3 rounded-2xl border border-emerald-500 bg-emerald-50 text-emerald-900 font-bold text-sm";
+        q.completedIds.add(cur.item.id);
+        state.progress[cur.item.id] = "mastered";
+        saveJson(STORAGE_PROGRESS, state.progress);
+        renderHeaderProgress();
+        fb.className = "rounded-2xl p-3.5 text-sm font-medium bg-emerald-50 text-emerald-900 border border-emerald-200";
+        fb.textContent = `Chính xác! ${cur.item.word} = ${cur.item.meaning}`;
+        scheduleAutoAdvance(nextQuizQuestion, 950);
+      } else {
+        state.progress[cur.item.id] = "review";
+        saveJson(STORAGE_PROGRESS, state.progress);
+        renderHeaderProgress();
+        btnEl.className = "quiz-opt-btn px-4 py-3 rounded-2xl border border-rose-500 bg-rose-50 text-rose-900 font-bold text-sm";
+        fb.className = "rounded-2xl p-3.5 text-sm font-medium bg-rose-50 text-rose-900 border border-rose-200";
+        fb.textContent = `Chưa đúng. Đáp án: ${cur.item.word} (${cur.item.meaning}).`;
+      }
+      document.getElementById("quiz-next-btn").classList.remove("hidden");
+    }
+    function toggleQuizSpeaking() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast("Trình duyệt không hỗ trợ nhận diện giọng nói."); return; }
+      const q = state.quiz;
+      if (q.listening && q.rec) { q.rec.stop(); return; }
+      const rec = new SR();
+      rec.lang = "ko-KR";
+      rec.interimResults = false;
+      q.rec = rec;
+      q.listening = true;
+      document.getElementById("quiz-mic-btn").textContent = "⏹️ Dừng";
+      document.getElementById("quiz-speech-status").textContent = "Đang nghe tiếng Hàn...";
+      rec.onresult = (ev) => {
+        const heard = (ev.results[0]?.[0]?.transcript || "").trim();
+        document.getElementById("quiz-speech-status").textContent = `Bạn nói: "${heard}"`;
+        const cur = q.current;
+        if (!cur || q.answered) return;
+        const match = cur.choices.find((c) => heard.includes(c.speakText) || c.speakText.includes(heard));
+        if (match) {
+          const idx = cur.choices.indexOf(match);
+          const btn = document.querySelectorAll(".quiz-opt-btn")[idx];
+          if (btn) handleQuizAnswer(match.id, btn);
+        }
+      };
+      rec.onerror = () => { document.getElementById("quiz-speech-status").textContent = "Không nhận diện được giọng nói."; };
+      rec.onend = () => { q.listening = false; q.rec = null; document.getElementById("quiz-mic-btn").textContent = "🎙️ Nói đáp án"; };
+      rec.start();
+    }
+
+    // TYPING
+    function currentTypingItem() { return state.filtered[state.typing.index % state.filtered.length]; }
+    function renderTyping() {
+      const item = currentTypingItem();
+      document.getElementById("typing-lesson").textContent = `Bài ${item.lesson}`;
+      document.getElementById("typing-counter").textContent = `${(state.typing.index % state.filtered.length) + 1} / ${state.filtered.length}`;
+      document.getElementById("typing-meaning").textContent = item.meaning;
+      document.getElementById("typing-hint").textContent = `Gợi ý: ${item.word.length} âm tiết`;
+      document.getElementById("typing-input").value = "";
+      document.getElementById("typing-feedback").classList.add("hidden");
+      state.typing.lastSpokenHangul = "";
+    }
+    function onTypingInput() {
+      const val = (document.getElementById("typing-input").value || "").trim();
+      const hangul = (val.match(/[\uAC00-\uD7AF]+/g) || []).join(" ");
+      if (hangul && hangul !== state.typing.lastSpokenHangul) {
+        state.typing.lastSpokenHangul = hangul;
+        speakKorean(hangul, 0.95);
+      }
+    }
+    function checkTyping() {
+      const item = currentTypingItem();
+      const val = (document.getElementById("typing-input").value || "").trim();
+      const fb = document.getElementById("typing-feedback");
+      fb.classList.remove("hidden");
+      if (val === item.word) {
+        fb.className = "rounded-2xl p-3 text-sm font-medium bg-emerald-50 text-emerald-900 border border-emerald-200";
+        fb.textContent = `Chính xác! ${item.word}`;
+        state.progress[item.id] = "mastered";
+        saveJson(STORAGE_PROGRESS, state.progress);
+        renderHeaderProgress();
+        scheduleAutoAdvance(nextTyping, 900);
+      } else {
+        fb.className = "rounded-2xl p-3 text-sm font-medium bg-rose-50 text-rose-900 border border-rose-200";
+        fb.textContent = `Chưa đúng. Đáp án: ${item.word}`;
+      }
+    }
+    function revealTyping() { document.getElementById("typing-input").value = currentTypingItem().word; speakKorean(currentTypingItem().word); }
+    function nextTyping() { clearAutoAdvance(); state.typing.index = (state.typing.index + 1) % state.filtered.length; renderTyping(); }
+    function prevTyping() { clearAutoAdvance(); state.typing.index = (state.typing.index - 1 + state.filtered.length) % state.filtered.length; renderTyping(); }
+
+    // PUZZLE
+    function currentPuzzleItem() { return state.filtered[state.puzzle.index % state.filtered.length]; }
+    function renderPuzzle() {
+      const item = currentPuzzleItem();
+      const chars = Array.from(item.word);
+      const distractors = ["가", "나", "다", "라", "하", "기", "수", "요"].filter((c) => !chars.includes(c)).sort(() => Math.random() - 0.5).slice(0, 2);
+      state.puzzle.selected = [];
+      state.puzzle.pool = [...chars, ...distractors].sort(() => Math.random() - 0.5).map((ch, i) => ({ id: `${i}-${ch}`, ch, used: false }));
+      document.getElementById("puzzle-meaning").textContent = item.meaning;
+      document.getElementById("puzzle-counter").textContent = `${(state.puzzle.index % state.filtered.length) + 1} / ${state.filtered.length}`;
+      document.getElementById("puzzle-score").textContent = `Đúng: ${state.puzzle.correct} · Sai: ${state.puzzle.wrong}`;
+      document.getElementById("puzzle-feedback").classList.add("hidden");
+      drawPuzzle();
+    }
+    function drawPuzzle() {
+      const slots = document.getElementById("puzzle-slots");
+      const pool = document.getElementById("puzzle-pool");
+      slots.innerHTML = "";
+      pool.innerHTML = "";
+      state.puzzle.selected.forEach((entry, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "font-kr text-xl font-bold px-4 py-2 rounded-xl bg-slate-900 text-white";
+        b.textContent = entry.ch;
+        b.onclick = () => { entry.used = false; state.puzzle.selected.splice(idx, 1); drawPuzzle(); };
+        slots.appendChild(b);
+      });
+      state.puzzle.pool.forEach((entry) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.disabled = entry.used;
+        b.className = `font-kr text-xl font-bold px-4 py-2 rounded-xl border ${entry.used ? "bg-slate-100 text-slate-300 border-slate-200" : "bg-white hover:bg-slate-50 text-slate-900 border-slate-200"}`;
+        b.textContent = entry.ch;
+        b.onclick = () => { entry.used = true; state.puzzle.selected.push(entry); speakKorean(entry.ch, 1.0); drawPuzzle(); };
+        pool.appendChild(b);
+      });
+    }
+    function checkPuzzle() {
+      const item = currentPuzzleItem();
+      const formed = state.puzzle.selected.map((e) => e.ch).join("");
+      const fb = document.getElementById("puzzle-feedback");
+      fb.classList.remove("hidden");
+      if (formed === item.word) {
+        state.puzzle.correct++;
+        state.progress[item.id] = "mastered";
+        saveJson(STORAGE_PROGRESS, state.progress);
+        renderHeaderProgress();
+        fb.className = "rounded-2xl p-3 text-sm font-medium bg-emerald-50 text-emerald-900 border border-emerald-200";
+        fb.textContent = `Tuyệt vời! ${item.word}`;
+        speakKorean(item.word, 0.92);
+        scheduleAutoAdvance(nextPuzzle, 950);
+      } else {
+        state.puzzle.wrong++;
+        fb.className = "rounded-2xl p-3 text-sm font-medium bg-rose-50 text-rose-900 border border-rose-200";
+        fb.textContent = `Chưa đúng ("${formed}"). Đáp án: ${item.word}`;
+      }
+      document.getElementById("puzzle-score").textContent = `Đúng: ${state.puzzle.correct} · Sai: ${state.puzzle.wrong}`;
+    }
+    function nextPuzzle() { clearAutoAdvance(); state.puzzle.index = (state.puzzle.index + 1) % state.filtered.length; renderPuzzle(); }
+
+    // SENTENCE
+    function currentSentenceItem() { return state.filtered[state.sentence.index % state.filtered.length]; }
+    function renderSentence() {
+      const item = currentSentenceItem();
+      document.getElementById("sent-lesson").textContent = `Bài ${item.lesson}`;
+      document.getElementById("sent-word").textContent = item.word;
+      document.getElementById("sent-meaning").textContent = item.meaning;
+      const custom = state.customExamples[item.id] || [];
+      const list = [{ ko: item.exampleKo, vi: item.exampleVi, custom: false }, ...custom.map((c, idx) => ({ ...c, custom: true, idx }))];
+      const wrap = document.getElementById("sent-examples");
+      wrap.innerHTML = "";
+      list.forEach((ex) => {
+        const div = document.createElement("div");
+        div.className = "flex items-center justify-between gap-3 rounded-2xl bg-slate-50 border border-slate-200 p-3.5";
+        div.innerHTML = `<div><p class="font-kr font-semibold text-slate-900">${ex.ko}</p><p class="text-xs text-slate-500">${ex.vi}</p></div><div class="flex gap-1.5 shrink-0"><button type="button" onclick="speakKorean('${ex.ko.replace(/'/g, "\\'")}', 0.92)" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold">🔊</button>${ex.custom ? `<button type="button" onclick="removeCustomExample(${item.id}, ${ex.idx})" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-semibold">Xóa</button>` : ""}</div>`;
+        wrap.appendChild(div);
+      });
+      document.getElementById("sent-template-hint").textContent = `Khung gợi ý: "${item.word}" + 을/를/이/가 + 연습해 보세요.`;
+      document.getElementById("sent-draft").value = state.drafts[item.id] || "";
+      document.getElementById("sent-draft-feedback").textContent = "";
+    }
+    function addCustomExample() {
+      const item = currentSentenceItem();
+      const ko = (document.getElementById("new-ex-ko").value || "").trim();
+      const vi = (document.getElementById("new-ex-vi").value || "").trim();
+      if (!ko) { showToast("Nhập câu ví dụ tiếng Hàn."); return; }
+      state.customExamples[item.id] = [...(state.customExamples[item.id] || []), { ko, vi: vi || "Ví dụ tự thêm" }];
+      saveJson(STORAGE_EXAMPLES, state.customExamples);
+      document.getElementById("new-ex-ko").value = "";
+      document.getElementById("new-ex-vi").value = "";
+      renderSentence();
+      showToast("Đã thêm ví dụ.");
+    }
+    function removeCustomExample(id, idx) {
+      state.customExamples[id].splice(idx, 1);
+      saveJson(STORAGE_EXAMPLES, state.customExamples);
+      renderSentence();
+    }
+    function insertDraftTemplate() {
+      const item = currentSentenceItem();
+      document.getElementById("sent-draft").value = `${item.word}에 대해 말해요.`;
+      saveSentenceDraft();
+    }
+    function saveSentenceDraft() {
+      const item = currentSentenceItem();
+      state.drafts[item.id] = document.getElementById("sent-draft").value;
+      saveJson(STORAGE_DRAFTS, state.drafts);
+    }
+    function checkSentenceDraft() {
+      const item = currentSentenceItem();
+      const val = (document.getElementById("sent-draft").value || "").trim();
+      const hasWord = val.includes(item.word);
+      const hasHangul = /[\uAC00-\uD7AF]/.test(val);
+      document.getElementById("sent-draft-feedback").textContent = hasWord && hasHangul
+        ? `Tốt! Câu có chứa "${item.word}" và tiếng Hàn.`
+        : `Gợi ý: Nên có từ "${item.word}" và viết bằng Hangul.`;
+      if (hasHangul) speakKorean(val, 0.92);
+    }
+    function nextSentence() { state.sentence.index = (state.sentence.index + 1) % state.filtered.length; renderSentence(); }
+    function prevSentence() { state.sentence.index = (state.sentence.index - 1 + state.filtered.length) % state.filtered.length; renderSentence(); }
+
+    // SPEAKING
+    function currentSpeakingItem() { return state.filtered[state.speaking.index % state.filtered.length]; }
+    function currentSpeakingText() {
+      const item = currentSpeakingItem();
+      const m = state.speaking.mode;
+      if (m === "sentence") return item.exampleKo;
+      if (m === "qa") return `${item.word}이 뭐예요?`;
+      if (m === "situation") return `${item.word} 주세요.`;
+      if (m === "reflex") return item.word;
+      if (m === "custom") return state.drafts[item.id] || item.exampleKo;
+      return item.word;
+    }
+    function renderSpeaking() {
+      const s = state.speaking;
+      const item = currentSpeakingItem();
+      const tabs = document.getElementById("speaking-mode-tabs");
+      tabs.innerHTML = "";
+      s.modes.forEach((m) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = m.label;
+        b.className = `px-2.5 py-1.5 rounded-xl text-xs font-semibold ${s.mode === m.id ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`;
+        b.onclick = () => { s.mode = m.id; renderSpeaking(); };
+        tabs.appendChild(b);
+      });
+      const prompts = {
+        word: "Đọc to từ vựng Sơ cấp",
+        sentence: "Đọc câu ví dụ tự nhiên",
+        qa: "Hỏi đáp ngắn với từ vựng",
+        situation: "Nói trong tình huống giao tiếp",
+        reflex: "Phản xạ đọc nhanh từ khóa",
+        custom: "Đọc câu tự đặt (hoặc câu mẫu)",
+      };
+      document.getElementById("speaking-prompt-vi").textContent = prompts[s.mode] || "";
+      document.getElementById("speaking-target").textContent = currentSpeakingText();
+      document.getElementById("speaking-meaning").textContent = item.meaning;
+      document.getElementById("speaking-counter").textContent = `${(s.index % state.filtered.length) + 1} / ${state.filtered.length}`;
+      document.getElementById("speaking-transcript").textContent = "Chưa có bản ghi giọng nói.";
+      document.getElementById("speaking-grade").textContent = "0 / 100";
+      document.getElementById("speaking-score-bar").style.width = "0%";
+      document.getElementById("speaking-comment").textContent = "";
+    }
+    function toggleSpeakingRec() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast("Trình duyệt không hỗ trợ SpeechRecognition."); return; }
+      const s = state.speaking;
+      if (s.active && s.rec) { s.rec.stop(); return; }
+      const rec = new SR();
+      rec.lang = "ko-KR";
+      rec.interimResults = false;
+      rec.maxAlternatives = 3;
+      s.rec = rec;
+      s.active = true;
+      document.getElementById("speaking-mic-btn").textContent = "⏹️ Dừng nói";
+      document.getElementById("speaking-transcript").textContent = "Đang lắng nghe tiếng Hàn...";
+      rec.onresult = (ev) => {
+        const alts = Array.from(ev.results[0] || []).map((a) => (a.transcript || "").trim()).filter(Boolean);
+        const item = currentSpeakingItem();
+        const target = currentSpeakingText();
+        const norm = (str) => str.replace(/[^\uAC00-\uD7AF\s]/g, "").replace(/\s+/g, " ").trim();
+        const t = norm(target);
+        let bestScore = 25;
+        let bestHeard = alts[0] || "";
+        for (const cand of alts.length ? alts : [bestHeard]) {
+          const h = norm(cand);
+          let score = 25;
+          if (!h) score = 20;
+          else if (h === t) score = 100;
+          else if (h.includes(item.word) && h.length >= item.word.length) score = 88;
+          else if (t.includes(h) && h.length >= 2) score = 82;
+          else {
+            const tChars = new Set(Array.from(t.replace(/\s+/g, "")));
+            const hChars = Array.from(new Set(h.replace(/\s+/g, "")));
+            const overlap = hChars.filter((ch) => tChars.has(ch)).length;
+            score = Math.min(78, Math.max(25, Math.round((tChars.size ? overlap / tChars.size : 0) * 80 + overlap * 6)));
+          }
+          if (score > bestScore) { bestScore = score; bestHeard = cand; }
+        }
+        const grade = bestScore >= 90 ? "A+" : bestScore >= 75 ? "A" : bestScore >= 55 ? "B" : "C";
+        document.getElementById("speaking-transcript").textContent = `Bạn nói: "${bestHeard || "(không rõ)"}" · Từ khóa: ${item.word}`;
+        document.getElementById("speaking-grade").textContent = `${bestScore} / 100 (${grade})`;
+        document.getElementById("speaking-score-bar").style.width = `${bestScore}%`;
+        document.getElementById("speaking-score-bar").className = `h-full transition-all duration-300 ${bestScore >= 75 ? "bg-emerald-600" : bestScore >= 55 ? "bg-amber-500" : "bg-rose-500"}`;
+        document.getElementById("speaking-comment").textContent = bestScore >= 75 ? "Phát âm rõ ràng! Đã cập nhật tiến độ." : "Thử nghe mẫu hoặc Đọc chậm rồi đọc lại nhé.";
+        if (bestScore >= 75) {
+          state.progress[item.id] = "mastered";
+          saveJson(STORAGE_PROGRESS, state.progress);
+          renderHeaderProgress();
+        }
+      };
+      rec.onerror = (ev) => {
+        const err = ev?.error || "";
+        const msg = err === "not-allowed" ? "Bạn chưa cấp quyền micro." : err === "no-speech" ? "Chưa nghe thấy giọng nói." : "Không nhận diện được giọng nói.";
+        document.getElementById("speaking-transcript").textContent = msg;
+        showToast(msg);
+      };
+      rec.onend = () => { s.active = false; s.rec = null; document.getElementById("speaking-mic-btn").textContent = "🎙️ Bắt đầu nói"; };
+      try { rec.start(); } catch { s.active = false; document.getElementById("speaking-mic-btn").textContent = "🎙️ Bắt đầu nói"; }
+    }
+    function nextSpeaking() { if (state.speaking.active && state.speaking.rec) { try { state.speaking.rec.stop(); } catch {} } state.speaking.index = (state.speaking.index + 1) % state.filtered.length; renderSpeaking(); }
+    function prevSpeaking() { if (state.speaking.active && state.speaking.rec) { try { state.speaking.rec.stop(); } catch {} } state.speaking.index = (state.speaking.index - 1 + state.filtered.length) % state.filtered.length; renderSpeaking(); }
+
+    // PROGRESS & LIST
+    function renderProgress() {
+      const mastered = VOCAB.filter((v) => state.progress[v.id] === "mastered").length;
+      const review = VOCAB.filter((v) => state.progress[v.id] === "review").length;
+      document.getElementById("progress-stats").innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4"><div class="text-xs text-slate-500">Đã nắm</div><div class="text-2xl font-extrabold text-emerald-700">${mastered}</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4"><div class="text-xs text-slate-500">Cần ôn</div><div class="text-2xl font-extrabold text-amber-700">${review}</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4"><div class="text-xs text-slate-500">Tổng từ</div><div class="text-2xl font-extrabold text-slate-900">${VOCAB.length}</div></div>
+      `;
+      const lessons = document.getElementById("progress-lessons");
+      lessons.innerHTML = "";
+      for (let i = 1; i <= 15; i++) {
+        const items = VOCAB.filter((v) => v.lesson === i);
+        const done = items.filter((v) => state.progress[v.id] === "mastered").length;
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl border border-slate-200 p-4 space-y-2";
+        card.innerHTML = `<div class="flex justify-between text-sm font-bold"><span>Bài ${i}</span><span>${done}/${items.length}</span></div><div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-slate-900" style="width:${items.length ? Math.round((done / items.length) * 100) : 0}%"></div></div>`;
+        lessons.appendChild(card);
+      }
+    }
+    function renderList() {
+      const tb = document.getElementById("vocab-table-body");
+      tb.innerHTML = "";
+      state.filtered.forEach((v) => {
+        const st = state.progress[v.id];
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td class="px-4 py-2.5 text-xs font-semibold text-slate-500">Bài ${v.lesson}</td><td class="px-4 py-2.5 font-kr font-bold">${v.word}</td><td class="px-4 py-2.5">${v.meaning}</td><td class="px-4 py-2.5 text-xs">${st === "mastered" ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Đã nắm</span>' : st === "review" ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">Cần ôn</span>' : '<span class="text-slate-400">Mới</span>'}</td><td class="px-4 py-2.5 text-right"><button type="button" onclick="speakKorean('${v.word}', 0.92)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs font-semibold">🔊</button></td>`;
+        tb.appendChild(tr);
+      });
+    }
+
+    function openResetModal() { document.getElementById("reset-modal").classList.remove("hidden"); }
+    function closeResetModal() { document.getElementById("reset-modal").classList.add("hidden"); }
+    function confirmResetProgress() {
+      state.progress = {};
+      saveJson(STORAGE_PROGRESS, state.progress);
+      closeResetModal();
+      renderHeaderProgress();
+      renderCurrentMode();
+      showToast("Đã đặt lại tiến độ.");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      if (state.mode === "flashcard") {
+        if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); flipCard(); }
+        else if (e.code === "ArrowRight") nextCard();
+        else if (e.code === "ArrowLeft") prevCard();
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderLessonChips();
+      renderHeaderProgress();
+      setMode("flashcard");
+    });
+  </script>
+</body>
+</html>
